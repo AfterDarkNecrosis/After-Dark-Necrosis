@@ -1,213 +1,401 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101B30">
-  <title>CALBUNCULUS ASSOCIATION</title>
+  <meta name="theme-color" content="#101b2c">
+  <title>CALBUNCULUS ASSOCIATION | After Dark Necrosis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #101B30;
-      --navy-deep: #0b1424;
-      --gold: #C1AD82;
-      --gold-pale: #e8dcc0;
+      --navy: #101b2c;
+      --navy-soft: #19283d;
+      --gold: #c5a66b;
+      --gold-light: #dfc995;
+      --ink: #242a32;
+      --muted: #777b80;
       --paper: #f5f3ee;
-      --ink: #252a32;
-      --muted: #737985;
-      --line: rgba(193,173,130,.42);
+      --line: #d9d2c4;
+      --white: #fffefa;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
-      margin: 0; color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 18%, rgba(193,173,130,.055), transparent 32%),
-        radial-gradient(ellipse at 88% 72%, rgba(193,173,130,.045), transparent 30%),
-        var(--paper);
-      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-      line-height: 1.85;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Serif JP", serif;
+      line-height: 1.95;
+      letter-spacing: .045em;
     }
     a { color: inherit; text-decoration: none; }
     .hero {
-      min-height: 66vh;
-      display: grid; place-items: center;
-      padding: 58px 22px;
-      text-align: center; color: var(--gold-pale);
-      position: relative; isolation: isolate;
-      overflow: hidden;
+      min-height: 330px;
+      padding: 52px 20px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--white);
       background:
-        radial-gradient(ellipse at 50% 42%, rgba(193,173,130,.13), transparent 44%),
-        radial-gradient(ellipse at 50% 110%, rgba(48,68,96,.32), transparent 58%),
-        linear-gradient(135deg, #14223a 0%, var(--navy) 48%, var(--navy-deep) 100%);
-      border-bottom: 3px solid var(--gold);
+        radial-gradient(ellipse at center, rgba(197,166,107,.10), transparent 58%),
+        linear-gradient(145deg, #1b2b42, var(--navy) 68%);
+      border-bottom: 1px solid rgba(197,166,107,.65);
+      position: relative;
+      overflow: hidden;
     }
-    .hero::before {
-      content: ""; position: absolute; z-index: -1;
-      inset: 18px 14px;
-      border: 1px solid rgba(193,173,130,.22);
-      pointer-events: none;
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: min(70vw, 560px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197,166,107,.65), transparent);
+      left: 50%;
+      transform: translateX(-50%);
     }
-    .hero::after {
-      content: "✦"; position: absolute; z-index: -1;
-      left: 50%; bottom: 20px; transform: translateX(-50%);
-      color: rgba(193,173,130,.48); font-size: 13px;
+    .hero::before { top: 22px; }
+    .hero::after { bottom: 22px; }
+    .logo {
+      display: block;
+      width: min(540px, 88vw);
+      max-height: 170px;
+      object-fit: contain;
+      margin: 0 auto 17px;
     }
-    .hero-inner { width: min(900px, 100%); }
-    .logo { display: block; width: min(760px, 100%); height: auto; margin: 0 auto 26px; }
-    .hero-copy {
-      margin: 0 auto; max-width: 38em;
-      color: #d8d3c8; font-size: 14px; letter-spacing: .04em;
+    .hero-fallback {
+      font-family: "Cinzel", serif;
+      color: var(--gold-light);
+      font-size: clamp(1.45rem, 5vw, 2.7rem);
+      letter-spacing: .12em;
+      line-height: 1.35;
+      margin-bottom: 14px;
     }
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(11,20,36,.98);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 4px 14px rgba(7,13,23,.12);
+    .tagline {
+      margin: 0;
+      color: #e8dfcc;
+      font-size: .88rem;
+      letter-spacing: .2em;
+    }
+    .project-name {
+      margin-top: 16px;
+      color: rgba(255,255,255,.56);
+      font: .68rem "Cinzel", serif;
+      letter-spacing: .22em;
     }
     nav {
-      width: min(1080px, 100%); margin: auto; padding: 0 12px;
-      display: flex; justify-content: center; flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: clamp(14px, 3.4vw, 42px);
+      padding: 0 14px;
+      min-height: 58px;
+      background: rgba(16,27,44,.97);
+      border-bottom: 1px solid rgba(197,166,107,.55);
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-size: .76rem;
+      letter-spacing: .13em;
     }
-    nav a {
-      padding: 15px 13px; color: #e8dcc0;
-      font: 11px/1.4 Georgia, serif; letter-spacing: .08em;
-      border-bottom: 2px solid transparent;
+    nav > a, nav details > summary {
+      display: flex;
+      align-items: center;
+      min-height: 58px;
+      color: #eee7d8;
+      cursor: pointer;
+      transition: color .2s;
+      white-space: nowrap;
     }
-    nav a:hover, nav a:focus, .world-menu[open] > summary { color: white; border-color: var(--gold); }
-    .world-menu { position: relative; flex: 0 0 auto; }
-    .world-menu > summary {
-      display: block; list-style: none; cursor: pointer;
-      padding: 15px 13px; color: #e8dcc0;
-      font: 11px/1.4 Georgia, serif; letter-spacing: .08em;
-      border-bottom: 2px solid transparent;
-      user-select: none;
+    nav > a:hover, nav details > summary:hover { color: var(--gold-light); }
+    nav details { position: relative; }
+    nav summary { list-style: none; }
+    nav summary::-webkit-details-marker { display: none; }
+    nav summary::after { content: "⌄"; font-family: serif; margin-left: 6px; color: var(--gold); }
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: -16px;
+      min-width: 150px;
+      padding: 8px 0;
+      background: var(--navy-soft);
+      border: 1px solid rgba(197,166,107,.5);
+      box-shadow: 0 10px 22px rgba(0,0,0,.2);
     }
-    .world-menu > summary::-webkit-details-marker { display: none; }
-    .world-menu > summary::after { content: " ▾"; color: var(--gold); font-size: 9px; }
-    .world-submenu {
-      position: absolute; top: 100%; left: 0; min-width: 170px;
-      padding: 6px 0; background: #0b1424;
-      border: 1px solid var(--line); border-top: 2px solid var(--gold);
-      box-shadow: 0 8px 20px rgba(0,0,0,.22);
+    .submenu a {
+      display: block;
+      padding: 8px 16px;
+      color: #eee7d8;
+      font-family: "Noto Serif JP", serif;
+      font-size: .78rem;
+      letter-spacing: .08em;
     }
-    .world-submenu a {
-      display: block; padding: 11px 16px; white-space: nowrap;
-      color: #e8dcc0; font: 13px/1.5 "Yu Gothic", Meiryo, sans-serif;
-      letter-spacing: .04em; border: 0;
+    .submenu a:hover { background: rgba(197,166,107,.12); color: var(--gold-light); }
+    main { overflow: hidden; }
+    .page-intro {
+      padding: 64px 20px 42px;
+      text-align: center;
+      background: linear-gradient(180deg, #eae6dc, var(--paper));
     }
-    .world-submenu a:hover, .world-submenu a:focus {
-      background: rgba(193,173,130,.12); color: white;
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #9b8050;
+      font: .72rem "Cinzel", serif;
+      letter-spacing: .24em;
     }
-    main { width: min(900px, calc(100% - 36px)); margin: auto; }
-    section {
-      padding: 76px 0; border-bottom: 1px solid #d9d4c9;
-      scroll-margin-top: 60px; position: relative;
+    h1, h2, h3 { font-weight: 500; }
+    .page-intro h1 {
+      margin: 0;
+      color: var(--navy);
+      font: 500 clamp(1.7rem, 5vw, 2.35rem) "Cinzel", serif;
+      letter-spacing: .16em;
     }
-    section::after {
-      content: "✧"; position: absolute; bottom: -10px; left: 50%;
-      transform: translateX(-50%); padding: 0 12px;
-      color: #b29b6d; background: var(--paper); font-size: 13px;
+    .page-intro .jp-title {
+      margin: 9px 0 0;
+      color: #77736b;
+      font-size: .78rem;
+      letter-spacing: .2em;
     }
-    section:last-child { border-bottom: 0; }
-    section:last-child::after { content: none; }
-    .section-head { text-align: center; margin-bottom: 32px; }
-    .section-head .en {
-      display: block; color: #9a8355;
-      font: 11px/1.5 Georgia, serif; letter-spacing: .24em;
+    .content-wrap { width: min(900px, calc(100% - 36px)); margin: 0 auto; padding: 12px 0 78px; }
+    .about-block {
+      position: relative;
+      margin: 26px 0;
+      padding: clamp(24px, 5vw, 42px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(32,36,42,.035);
     }
-    h2 {
-      margin: 5px 0 0; color: var(--navy);
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 25px; font-weight: 500; letter-spacing: .12em;
+    .about-block::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(var(--gold-light), #a88952);
     }
-    .intro { max-width: 650px; margin: auto; text-align: center; color: #555b64; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
-    .card {
-      display: block; padding: 22px 18px; background: rgba(255,254,250,.82);
-      border: 1px solid #ded8ca; border-top: 2px solid var(--gold);
-      transition: transform .2s, box-shadow .2s;
+    .section-no {
+      display: inline-block;
+      margin-right: 10px;
+      color: #a88952;
+      font: .72rem "Cinzel", serif;
+      letter-spacing: .16em;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(20,30,45,.08); }
-    .card .num { color: #a18b60; font: 11px Georgia, serif; letter-spacing: .12em; }
-    .card h3 { margin: 7px 0 4px; color: var(--navy); font-size: 16px; font-weight: 600; }
-    .card p { margin: 0; color: var(--muted); font-size: 12px; }
-    .notice {
-      max-width: 680px; margin: 28px auto 0; padding: 18px 20px;
-      border: 1px solid var(--line); background: rgba(255,255,255,.48);
-      font-size: 13px; color: #626873;
+    .section-heading {
+      margin: 0;
+      color: var(--navy);
+      font: 500 clamp(1.12rem, 3.4vw, 1.45rem) "Cinzel", serif;
+      letter-spacing: .12em;
     }
-    .notice strong { color: var(--navy); }
-    .footer {
-      padding: 34px 18px; text-align: center; color: #cfc8b9;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(193,173,130,.10), transparent 55%),
-        var(--navy-deep);
-      border-top: 2px solid var(--gold);
-      font-size: 11px; letter-spacing: .08em;
+    .section-subtitle {
+      margin: 3px 0 25px 34px;
+      color: #9b8050;
+      font: .64rem "Cinzel", serif;
+      letter-spacing: .18em;
     }
-    .footer .small { margin-top: 8px; color: #9ca3af; font-size: 10px; }
-    @media (max-width: 620px) {
-      .hero { min-height: 55vh; padding: 46px 20px; }
-      .hero::before { inset: 12px 9px; }
-      .logo { width: min(620px, 100%); margin-bottom: 20px; }
-      nav { justify-content: center; overflow: visible; flex-wrap: wrap; }
-      nav a, .world-menu > summary { flex: 0 0 auto; padding: 13px 10px; font-size: 10px; }
-      .world-submenu { left: 50%; transform: translateX(-50%); }
-      section { padding: 58px 0; }
-      .cards { grid-template-columns: 1fr; gap: 10px; }
-      .card { padding: 17px 18px; }
-      .intro { text-align: left; font-size: 14px; }
+    .section-body { font-size: .91rem; line-height: 2.2; }
+    .section-body p { margin: 0 0 1.2em; }
+    .section-body p:last-child { margin-bottom: 0; }
+    .section-body .catch {
+      margin: 0 0 22px;
+      color: var(--navy);
+      font-size: 1.02rem;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+    .section-body .closing {
+      margin-top: 1.6em;
+      color: #5b4c37;
+      text-align: right;
+    }
+    .objectives {
+      list-style: none;
+      margin: 0 0 1.3em;
+      padding: 0;
+    }
+    .objectives li {
+      padding: 8px 4px 8px 24px;
+      border-bottom: 1px solid #e7e1d6;
+      position: relative;
+    }
+    .objectives li::before {
+      content: "◆";
+      position: absolute;
+      left: 3px;
+      top: 11px;
+      color: var(--gold);
+      font-size: .55rem;
+    }
+    .placeholder-section {
+      padding: 66px 20px;
+      text-align: center;
+      background: #ece9e1;
+      border-top: 1px solid var(--line);
+    }
+    .placeholder-section:nth-of-type(even) { background: #f8f6f1; }
+    .placeholder-section h2 {
+      margin: 0;
+      color: var(--navy);
+      font: 500 1.35rem "Cinzel", serif;
+      letter-spacing: .16em;
+    }
+    .placeholder-section .jp-title { margin: 8px 0 0; color: #8a806e; font-size: .78rem; }
+    .guide-links {
+      width: min(760px, calc(100% - 36px));
+      margin: 30px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .guide-links a {
+      padding: 18px 10px;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: .84rem;
+      transition: .2s;
+    }
+    .guide-links a:hover { border-color: var(--gold); background: #fbf8f0; }
+    .guide-links span { display: block; margin-top: 4px; color: #9b8050; font: .62rem "Cinzel", serif; letter-spacing: .1em; }
+    footer {
+      padding: 34px 16px;
+      color: #c9c2b4;
+      background: var(--navy);
+      text-align: center;
+      border-top: 1px solid var(--gold);
+    }
+    footer .footer-name { color: var(--gold-light); font: .85rem "Cinzel", serif; letter-spacing: .16em; }
+    footer small { display: block; margin-top: 9px; color: #8f98a4; font-size: .62rem; letter-spacing: .08em; }
+    @media (max-width: 560px) {
+      .hero { min-height: 270px; padding: 42px 14px; }
+      .logo { max-height: 130px; }
+      nav { gap: 13px; min-height: 54px; font-size: .66rem; letter-spacing: .07em; }
+      nav > a, nav details > summary { min-height: 54px; }
+      .submenu { left: -10px; min-width: 132px; }
+      .submenu a { font-size: .74rem; }
+      .page-intro { padding-top: 48px; }
+      .content-wrap { width: min(100% - 24px, 900px); }
+      .about-block { margin: 16px 0; padding: 24px 20px 26px; }
+      .section-body { font-size: .84rem; }
+      .guide-links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="hero" id="top">
-    <div class="hero-inner">
-      <img class="logo" src="logo.png" alt="CALBUNCULUS ASSOCIATION">
-      <p class="hero-copy">ここに企画を象徴する紹介文を掲載します。<br>世界観や物語の雰囲気が伝わる言葉に差し替えてください。</p>
-    </div>
+    <img class="logo" src="logo.png" alt="CALBUNCULUS ASSOCIATION" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block';">
+    <div class="hero-fallback" id="logo-fallback" style="display:none;">CALBUNCULUS<br>ASSOCIATION</div>
+    <p class="tagline">人類の安全と秩序を、その手に。</p>
+    <div class="project-name">AFTER DARK NECROSIS</div>
   </header>
-  <div class="nav-wrap">
-    <nav aria-label="メインメニュー">
-      <a href="#top">TOP</a><a href="#about">ABOUT</a>
-      <details class="world-menu">
-        <summary>WORLD</summary>
-        <div class="world-submenu">
-          <a href="#world-setting">世界観</a>
-          <a href="#organization">組織</a>
-          <a href="#handout">ハンドアウト</a>
-        </div>
-      </details>
-      <a href="#characters">CHARACTERS</a><a href="#faq">FAQ</a>
-    </nav>
-  </div>
-  <main>
-    <section id="about">
-      <div class="section-head"><span class="en">ABOUT</span><h2>企画概要</h2></div>
-      <p class="intro">ここに企画の概要、参加条件、参加方法などを掲載します。初めて訪れた人にも企画の内容が伝わるよう、簡潔にまとめる予定です。</p>
-    </section>
-    <section id="world">
-      <div class="section-head"><span class="en">WORLD GUIDE</span><h2>用語集</h2></div>
-      <p class="intro">世界観や設定を確認できるページです。項目ごとに整理して、必要な情報を探しやすくします。</p>
-      <div class="cards">
-        <a class="card" id="world-setting" href="#world-setting"><span class="num">01 / WORLD</span><h3>世界観</h3><p>舞台・歴史・基本設定</p></a>
-        <a class="card" id="organization" href="#organization"><span class="num">02 / ORGANIZATION</span><h3>組織</h3><p>団体・部署・勢力の紹介</p></a>
-        <a class="card" id="handout" href="#handout"><span class="num">03 / HANDOUT</span><h3>ハンドアウト</h3><p>役割・配布情報・参加資料</p></a>
+
+  <nav aria-label="メインメニュー">
+    <a href="#top">TOP</a>
+    <a href="#about">ABOUT</a>
+    <details>
+      <summary>WORLD</summary>
+      <div class="submenu">
+        <a href="#world-setting">世界観</a>
+        <a href="#organization">組織</a>
+        <a href="#handout">ハンドアウト</a>
       </div>
+    </details>
+    <a href="#characters">CHARACTERS</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <main>
+    <section class="page-intro" id="about">
+      <p class="eyebrow">OFFICIAL INFORMATION</p>
+      <h1>ABOUT</h1>
+      <p class="jp-title">カルブンクルス協会について</p>
     </section>
-    <section id="characters">
-      <div class="section-head"><span class="en">CHARACTERS</span><h2>キャラクター一覧</h2></div>
-      <p class="intro">参加キャラクターの一覧を掲載する予定です。名前や所属などから、各キャラクターの紹介ページへ移動できる形にします。</p>
-      <div class="notice"><strong>準備中</strong>　キャラクター情報は、内容がまとまり次第こちらに追加します。</div>
+
+    <div class="content-wrap">
+      <section class="about-block" id="introduction">
+        <span class="section-no">01.</span><h2 class="section-heading" style="display:inline;">INTRODUCTION</h2>
+        <p class="section-subtitle">PROJECT OVERVIEW</p>
+        <div class="section-body">
+          <p>古来より、人間は「吸血鬼」によって幾度も脅かされてきた。</p>
+          <p>吸血鬼は人間の血肉を食糧とし、月夜に紛れて人を襲う。<br>
+          小さな農村を一夜にして廃村にしてしまうこともあれば、街の中へと入り込んで素知らぬ顔で獲物を探していることもあった。</p>
+          <p>そんな悪しき隣人への対抗策が生まれたのは、今から100年前。<br>
+          とある研究者がひとつの薬剤を開発したことをきっかけに、吸血鬼を討伐するための国際治安維持機関「カルブンクルス協会」が発足する。<br>
+          人類はようやく、穏やかな眠りを取り戻したのだ。</p>
+          <p>────時は過ぎ、現代。</p>
+          <p>恐怖はいつか薄れ、忘れられていく。</p>
+          <p>視界の端の暗がり、アパートの隣の部屋、友人、恋人。<br>
+          人々は日常のどこかに潜んでいるであろう吸血鬼の存在を恐れながらも、ただ、今日を生きている。</p>
+          <p class="closing">明日も同じ日常が続くと、疑いもせずに。</p>
+        </div>
+      </section>
+
+      <section class="about-block" id="association">
+        <span class="section-no">02.</span><h2 class="section-heading" style="display:inline;">ABOUT THE ASSOCIATION</h2>
+        <p class="section-subtitle">ORGANIZATION PROFILE</p>
+        <div class="section-body">
+          <p class="catch">「人の手に焔と安寧を」</p>
+          <p>カルブンクルス協会は、吸血鬼による被害から人類を守り、社会秩序を維持するために設立された国際治安維持機関である。</p>
+        </div>
+      </section>
+
+      <section class="about-block" id="history">
+        <span class="section-no">03.</span><h2 class="section-heading" style="display:inline;">HISTORY</h2>
+        <p class="section-subtitle">HISTORICAL BACKGROUND</p>
+        <div class="section-body">
+          <p>吸血鬼の存在が初めて記録に残されたのは、8世紀から9世紀にかけてのことだと言う。</p>
+          <p>明確な対抗手段のない吸血鬼の存在に怯え、不自由を余儀なくされていた人類であったが、約100年ほど前に一人の研究者の手によって吸血鬼の血液を原料とする薬剤「血清」が開発される。</p>
+          <p>当協会は、血清によって吸血鬼に対抗する力を得た「エクソシスト」の管理・育成・統率、およびその活動支援を目的として、同時期に発足した。</p>
+          <p class="closing">人々が安心して眠れる夜の訪れも、そう遠い話ではないだろう。</p>
+        </div>
+      </section>
+
+      <section class="about-block" id="objective">
+        <span class="section-no">04.</span><h2 class="section-heading" style="display:inline;">OBJECTIVE</h2>
+        <p class="section-subtitle">MISSION &amp; POLICY</p>
+        <div class="section-body">
+          <ul class="objectives">
+            <li>人類の守護</li>
+            <li>吸血鬼関連事案の調査および管理</li>
+            <li>社会秩序の維持</li>
+          </ul>
+          <p>当協会はこれらを基本理念として掲げ、国際的な連携のもとに活動を続けている。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="placeholder-section" id="world-setting">
+      <p class="eyebrow">WORLD</p>
+      <h2>WORLD SETTING</h2>
+      <p class="jp-title">世界観</p>
     </section>
-    <section id="faq">
-      <div class="section-head"><span class="en">FAQ</span><h2>質問・よくある質問</h2></div>
-      <p class="intro">企画についての質問や、参加前によくある疑問への回答を掲載します。</p>
-      <div class="notice"><strong>準備中</strong>　質問フォームと回答一覧の導線を設置します。</div>
+    <section class="placeholder-section" id="organization">
+      <p class="eyebrow">WORLD</p>
+      <h2>ORGANIZATION</h2>
+      <p class="jp-title">組織</p>
+    </section>
+    <section class="placeholder-section" id="handout">
+      <p class="eyebrow">WORLD</p>
+      <h2>HANDOUT</h2>
+      <p class="jp-title">ハンドアウト</p>
+    </section>
+    <section class="placeholder-section" id="characters">
+      <p class="eyebrow">DATABASE</p>
+      <h2>CHARACTERS</h2>
+      <p class="jp-title">キャラクター一覧</p>
+    </section>
+    <section class="placeholder-section" id="faq">
+      <p class="eyebrow">SUPPORT</p>
+      <h2>FAQ</h2>
+      <p class="jp-title">よくある質問</p>
     </section>
   </main>
-  <footer class="footer">
-    <div>CALBUNCULUS ASSOCIATION</div><div class="small">OFFICIAL PROJECT WEBSITE</div>
+
+  <footer>
+    <div class="footer-name">CALBUNCULUS ASSOCIATION</div>
+    <small>AFTER DARK NECROSIS</small>
   </footer>
 </body>
 </html>
