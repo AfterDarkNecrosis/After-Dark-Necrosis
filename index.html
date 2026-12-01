@@ -19,31 +19,50 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; color: var(--ink); background: var(--paper);
+      margin: 0; color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(193,173,130,.055), transparent 32%),
+        radial-gradient(ellipse at 88% 72%, rgba(193,173,130,.045), transparent 30%),
+        var(--paper);
       font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
       line-height: 1.85;
     }
     a { color: inherit; text-decoration: none; }
     .hero {
-      min-height: 66vh; display: grid; place-items: center;
-      padding: 58px 22px; text-align: center; color: var(--gold-pale);
+      min-height: 66vh;
+      display: grid; place-items: center;
+      padding: 58px 22px;
+      text-align: center; color: var(--gold-pale);
+      position: relative; isolation: isolate;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 45%, rgba(193,173,130,.10), transparent 52%),
-        linear-gradient(145deg, var(--navy), var(--navy-deep));
+        radial-gradient(ellipse at 50% 42%, rgba(193,173,130,.13), transparent 44%),
+        radial-gradient(ellipse at 50% 110%, rgba(48,68,96,.32), transparent 58%),
+        linear-gradient(135deg, #14223a 0%, var(--navy) 48%, var(--navy-deep) 100%);
       border-bottom: 3px solid var(--gold);
     }
-    .hero-inner { width: min(900px, 100%); }
-    .logo {
-      display: block; width: min(760px, 100%); height: auto;
-      margin: 0 auto 26px;
+    .hero::before {
+      content: ""; position: absolute; z-index: -1;
+      inset: 18px 14px;
+      border: 1px solid rgba(193,173,130,.22);
+      pointer-events: none;
     }
+    .hero::after {
+      content: "✦"; position: absolute; z-index: -1;
+      left: 50%; bottom: 20px; transform: translateX(-50%);
+      color: rgba(193,173,130,.48); font-size: 13px;
+    }
+    .hero-inner { width: min(900px, 100%); }
+    .logo { display: block; width: min(760px, 100%); height: auto; margin: 0 auto 26px; }
     .hero-copy {
       margin: 0 auto; max-width: 38em;
       color: #d8d3c8; font-size: 14px; letter-spacing: .04em;
     }
     .nav-wrap {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(11,20,36,.98); border-bottom: 1px solid var(--line);
+      background: rgba(11,20,36,.98);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(7,13,23,.12);
     }
     nav {
       width: min(1080px, 100%); margin: auto; padding: 0 12px;
@@ -56,7 +75,17 @@
     }
     nav a:hover, nav a:focus { color: white; border-color: var(--gold); }
     main { width: min(900px, calc(100% - 36px)); margin: auto; }
-    section { padding: 76px 0; border-bottom: 1px solid #d9d4c9; scroll-margin-top: 60px; }
+    section {
+      padding: 76px 0; border-bottom: 1px solid #d9d4c9;
+      scroll-margin-top: 60px; position: relative;
+    }
+    section::after {
+      content: "✧"; position: absolute; bottom: -10px; left: 50%;
+      transform: translateX(-50%); padding: 0 12px;
+      color: #b29b6d; background: var(--paper); font-size: 13px;
+    }
+    section:last-child { border-bottom: 0; }
+    section:last-child::after { content: none; }
     .section-head { text-align: center; margin-bottom: 32px; }
     .section-head .en {
       display: block; color: #9a8355;
@@ -70,7 +99,7 @@
     .intro { max-width: 650px; margin: auto; text-align: center; color: #555b64; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
     .card {
-      display: block; padding: 22px 18px; background: #fffefa;
+      display: block; padding: 22px 18px; background: rgba(255,254,250,.82);
       border: 1px solid #ded8ca; border-top: 2px solid var(--gold);
       transition: transform .2s, box-shadow .2s;
     }
@@ -80,17 +109,22 @@
     .card p { margin: 0; color: var(--muted); font-size: 12px; }
     .notice {
       max-width: 680px; margin: 28px auto 0; padding: 18px 20px;
-      border: 1px solid var(--line); background: rgba(255,255,255,.5);
+      border: 1px solid var(--line); background: rgba(255,255,255,.48);
       font-size: 13px; color: #626873;
     }
     .notice strong { color: var(--navy); }
     .footer {
       padding: 34px 18px; text-align: center; color: #cfc8b9;
-      background: var(--navy-deep); font-size: 11px; letter-spacing: .08em;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(193,173,130,.10), transparent 55%),
+        var(--navy-deep);
+      border-top: 2px solid var(--gold);
+      font-size: 11px; letter-spacing: .08em;
     }
     .footer .small { margin-top: 8px; color: #9ca3af; font-size: 10px; }
     @media (max-width: 620px) {
       .hero { min-height: 55vh; padding: 46px 20px; }
+      .hero::before { inset: 12px 9px; }
       .logo { width: min(620px, 100%); margin-bottom: 20px; }
       nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
       nav a { flex: 0 0 auto; padding: 13px 11px; font-size: 10px; }
@@ -108,24 +142,17 @@
       <p class="hero-copy">ここに企画を象徴する紹介文を掲載します。<br>世界観や物語の雰囲気が伝わる言葉に差し替えてください。</p>
     </div>
   </header>
-
   <div class="nav-wrap">
     <nav aria-label="メインメニュー">
-      <a href="#top">TOP</a>
-      <a href="#about">ABOUT</a>
-      <a href="#world">WORLD</a>
-      <a href="#characters">CHARACTERS</a>
-      <a href="#bbs">BULLETIN BOARD</a>
-      <a href="#faq">FAQ</a>
+      <a href="#top">TOP</a><a href="#about">ABOUT</a><a href="#world">WORLD</a>
+      <a href="#characters">CHARACTERS</a><a href="#bbs">BULLETIN BOARD</a><a href="#faq">FAQ</a>
     </nav>
   </div>
-
   <main>
     <section id="about">
       <div class="section-head"><span class="en">ABOUT</span><h2>企画概要</h2></div>
       <p class="intro">ここに企画の概要、参加条件、参加方法などを掲載します。初めて訪れた人にも企画の内容が伝わるよう、簡潔にまとめる予定です。</p>
     </section>
-
     <section id="world">
       <div class="section-head"><span class="en">WORLD GUIDE</span><h2>用語集</h2></div>
       <p class="intro">世界観や設定を確認できるページです。項目ごとに整理して、必要な情報を探しやすくします。</p>
@@ -135,29 +162,24 @@
         <a class="card" href="#world"><span class="num">03 / HANDOUT</span><h3>ハンドアウト</h3><p>役割・配布情報・参加資料</p></a>
       </div>
     </section>
-
     <section id="characters">
       <div class="section-head"><span class="en">CHARACTERS</span><h2>キャラクター一覧</h2></div>
       <p class="intro">参加キャラクターの一覧を掲載する予定です。名前や所属などから、各キャラクターの紹介ページへ移動できる形にします。</p>
       <div class="notice"><strong>準備中</strong>　キャラクター情報は、内容がまとまり次第こちらに追加します。</div>
     </section>
-
     <section id="bbs">
       <div class="section-head"><span class="en">BULLETIN BOARD</span><h2>投稿掲示板</h2></div>
       <p class="intro">参加者による投稿や交流のためのページです。投稿機能は無料サービスとの連携方法を決めてから設置します。</p>
       <div class="notice"><strong>準備中</strong>　掲示板の投稿・閲覧方法を設定します。</div>
     </section>
-
     <section id="faq">
       <div class="section-head"><span class="en">FAQ</span><h2>質問・よくある質問</h2></div>
       <p class="intro">企画についての質問や、参加前によくある疑問への回答を掲載します。</p>
       <div class="notice"><strong>準備中</strong>　質問フォームと回答一覧の導線を設置します。</div>
     </section>
   </main>
-
   <footer class="footer">
-    <div>CALBUNCULUS ASSOCIATION</div>
-    <div class="small">OFFICIAL PROJECT WEBSITE</div>
+    <div>CALBUNCULUS ASSOCIATION</div><div class="small">OFFICIAL PROJECT WEBSITE</div>
   </footer>
 </body>
 </html>
