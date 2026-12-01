@@ -74,10 +74,34 @@
       margin-bottom: 14px;
     }
     .tagline {
+      max-width: min(680px, 92vw);
       margin: 0;
-      color: #e8dfcc;
-      font-size: .88rem;
-      letter-spacing: .2em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .quote-frame {
+      width: 100%;
+      padding: 0;
+    }
+
+    .quote-body {
+      margin: 0;
+      color: #c8cbd0;
+      font-size: .72rem;
+      line-height: 2;
+      letter-spacing: .08em;
+    }
+
+    .quote-author {
+      margin: 0;
+      color: #929aa7;
+      font-size: .62rem;
+      line-height: 1.7;
+      letter-spacing: .12em;
     }
     .project-name {
       margin-top: 16px;
@@ -287,7 +311,14 @@
   <header class="hero" id="top">
     <img class="logo" src="logo.png" alt="CALBUNCULUS ASSOCIATION" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block';">
     <div class="hero-fallback" id="logo-fallback" style="display:none;">CALBUNCULUS<br>ASSOCIATION</div>
-    <p class="tagline">もし彼に良心があるのなら、彼は自分の過ちのために苦しむだろう。それが彼の罰であり、牢獄でもある。　フョードル・ドストエフスキー</p>
+    <div class="tagline">
+        <div class="quote-frame">
+          <p class="quote-body">〝もし彼に良心があるのなら、<br>
+            彼は自分の過ちのために苦しむだろう。<br>
+            それが彼の罰であり、牢獄でもある〟</p>
+        </div>
+        <p class="quote-author">フョードル・ドストエフスキー</p>
+      </div>
     <div class="project-name">AFTER DARK NECROSIS</div>
   </header>
 
